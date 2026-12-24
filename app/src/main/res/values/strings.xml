@@ -1,0 +1,26 @@
+<resources>
+  <string name="app_name">StreamFetch</string>
+  <string name="hint_url">YouTube video link পেস্ট করুন</string>
+  <string name="load_formats">ফরম্যাট দেখুন</string>
+  <string name="paste">পেস্ট</string>
+  <string name="downloads">ডাউনলোডস</string>
+  <string name="video_tab">ভিডিও</string>
+  <string name="audio_tab">অডিও</string>
+  <string name="connections_label">একসাথে কানেকশন: %1$d</string>
+  <string name="wifi_only">শুধু Wi-Fi-তে ডাউনলোড</string>
+  <string name="download">ডাউনলোড</string>
+  <string name="pause">পজ</string>
+  <string name="resume">রিজিউম</string>
+  <string name="cancel">বাতিল</string>
+  <string name="open">খুলুন</string>
+  <string name="status_queued">অপেক্ষমাণ</string>
+  <string name="status_downloading">ডাউনলোড হচ্ছে</string>
+  <string name="status_muxing">ভিডিও+অডিও জোড়া লাগানো হচ্ছে</string>
+  <string name="status_paused">থেমে আছে</string>
+  <string name="status_completed">সম্পন্ন</string>
+  <string name="status_failed">ফেল হয়েছে</string>
+  <string name="no_downloads">এখনো কোনো ডাউনলোড নেই</string>
+  <string name="channel_name">ডাউনলোড</string>
+  <string name="channel_desc">ভিডিও ডাউনলোডের অগ্রগতি</string>
+  <string name="legal_note">শুধু নিজের বা অনুমোদিত কনটেন্ট ডাউনলোড করুন।</string>
+</resources>
