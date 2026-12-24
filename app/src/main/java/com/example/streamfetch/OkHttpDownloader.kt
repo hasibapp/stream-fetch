@@ -7,6 +7,7 @@ import okhttp3.Cookie
 import okhttp3.CookieJar
 import okhttp3.Dispatcher
 import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.MediaType.Companion.toMediaType
@@ -68,7 +69,7 @@ class OkHttpDownloader(context: Context) : Downloader() {
       prefs.all.forEach { (_, value) ->
         runCatching {
           val json = JSONObject(value as String)
-          val url = HttpUrl.get(json.getString("url"))
+          val url = json.getString("url").toHttpUrl()
           Cookie.parse(url, json.getString("cookie"))?.let { cache[json.getString("key")] = it }
         }
       }
@@ -76,7 +77,7 @@ class OkHttpDownloader(context: Context) : Downloader() {
 
     override fun saveFromResponse(url: HttpUrl, cookies: List<Cookie>) {
       cookies.forEach { cookie ->
-        val key = "${cookie.domain()}/${cookie.name()}"
+        val key = "${cookie.domain}/${cookie.name}"
         if (cookie.expiresAt < System.currentTimeMillis()) {
           cache.remove(key)
           prefs.edit().remove(key).apply()

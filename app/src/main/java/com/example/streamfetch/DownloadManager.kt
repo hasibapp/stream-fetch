@@ -14,6 +14,7 @@ import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.min
@@ -282,18 +283,20 @@ object DownloadManager {
     }
   }
 
-  private suspend fun updateProgress(id: String, downloaded: Long, total: Long, speedBps: Long) {
+  private fun updateProgress(id: String, downloaded: Long, total: Long, speedBps: Long) {
     val percent = if (total > 0) min(99, (downloaded * 100 / total).toInt()) else 0
-    lock.withLock {
-      items[id]?.let {
-        items[id] = it.copy(
-          status = DownloadItem.Status.DOWNLOADING,
-          progress = percent,
-          downloaded = downloaded,
-          total = total,
-          speedBps = speedBps
-        )
-        publishLocked()
+    scope.launch {
+      lock.withLock {
+        items[id]?.let {
+          items[id] = it.copy(
+            status = DownloadItem.Status.DOWNLOADING,
+            progress = percent,
+            downloaded = downloaded,
+            total = total,
+            speedBps = speedBps
+          )
+          publishLocked()
+        }
       }
     }
   }
